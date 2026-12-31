@@ -1,0 +1,76 @@
+// Generated file, DON'T EDIT IT
+package "tantanbei/fakeout-grid"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn all_colors() -> Array[Color]
+
+pub fn color_from_index(Int32) -> Color
+
+pub fn color_index(Color) -> Int32
+
+pub fn color_label(Color) -> String
+
+pub fn color_name(Color) -> String
+
+pub fn count_matches(Grid) -> Int32
+
+pub fn generate(Int32, Difficulty) -> Grid
+
+pub fn grid_to_string(Grid, Bool) -> String
+
+pub fn is_match(Tile) -> Bool
+
+pub fn rank_for(Int32, Int32) -> String
+
+pub fn similar(Color, Color) -> Bool
+
+pub fn trap_ink_count(Grid) -> Int32
+
+pub fn trap_ink_target(Difficulty) -> Int32
+
+pub fn trap_word_count(Grid) -> Int32
+
+pub fn trap_word_target(Difficulty) -> Int32
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum Color {
+  Red
+  Yellow
+  Blue
+  Green
+  Purple
+  Orange
+  Black
+  White
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Difficulty {
+  Easy
+  Medium
+  Hard
+}
+
+pub(all) struct Grid {
+  tiles : Array[Tile]
+  answer : Int32
+  difficulty : Difficulty
+  seed : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Tile {
+  word : Color
+  ink : Color
+}
+
+// Type aliases
+
+// Traits

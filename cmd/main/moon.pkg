@@ -1,0 +1,5 @@
+import {
+  "tantanbei/fakeout-grid" @lib,
+}
+
+pkgtype(kind: "executable")
