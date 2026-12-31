@@ -419,3 +419,30 @@ pub fn grid_to_json(grid : Grid) -> String {
   }
   out + "]}"
 }
+
+///|
+/// Summary of a finished game.
+pub(all) struct Score {
+  rounds : Int32
+  mistakes : Int32
+  total_ms : Int32
+  average_ms : Int32
+  accuracy_percent : Int32
+  rank : String
+}
+
+///|
+/// Build a score summary. Each mistake adds a 2s penalty to the total,
+/// matching the reference game rules.
+pub fn score(rounds : Int32, mistakes : Int32, elapsed_ms : Int32) -> Score {
+  let total = elapsed_ms + mistakes * 2000
+  let taps = rounds + mistakes
+  {
+    rounds,
+    mistakes,
+    total_ms: total,
+    average_ms: if rounds > 0 { total / rounds } else { 0 },
+    accuracy_percent: if taps > 0 { rounds * 100 / taps } else { 0 },
+    rank: rank_for(total, rounds),
+  }
+}

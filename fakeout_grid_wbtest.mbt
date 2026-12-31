@@ -128,3 +128,11 @@ test "json output carries seed, difficulty, answer and 9 tiles" {
   assert_true(json.contains("\"difficulty\":\"hard\""))
   assert_true(json.contains("\"word\""))
 }
+
+///|
+test "score adds 2s penalty per mistake and computes accuracy" {
+  let s = score(10, 2, 20000)
+  assert_eq(s.total_ms, 24000)
+  assert_eq(s.average_ms, 2400)
+  assert_eq(s.accuracy_percent, 83)
+}
