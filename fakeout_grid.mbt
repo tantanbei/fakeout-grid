@@ -478,3 +478,26 @@ pub fn color_hex_accessible(color : Color) -> String {
     White => "#ffffff"
   }
 }
+
+///|
+/// Parse a difficulty name ("easy" / "medium" / "hard", case-sensitive).
+/// Returns None for anything else, so CLI and config parsing can report
+/// a clean error instead of guessing.
+pub fn difficulty_from_string(name : String) -> Difficulty? {
+  match name {
+    "easy" => Some(Easy)
+    "medium" => Some(Medium)
+    "hard" => Some(Hard)
+    _ => None
+  }
+}
+
+///|
+/// Name of a difficulty, inverse of `difficulty_from_string`.
+pub fn difficulty_name(difficulty : Difficulty) -> String {
+  match difficulty {
+    Easy => "easy"
+    Medium => "medium"
+    Hard => "hard"
+  }
+}

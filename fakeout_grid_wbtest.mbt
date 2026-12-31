@@ -146,3 +146,11 @@ test "every colour has distinct hex in both palettes" {
     assert_true(color_hex_accessible(color).length() == 7)
   }
 }
+
+///|
+test "difficulty name round-trips and rejects unknown names" {
+  for difficulty in [Easy, Medium, Hard] {
+    assert_eq(difficulty_from_string(difficulty_name(difficulty)), Some(difficulty))
+  }
+  assert_eq(difficulty_from_string("nightmare"), None)
+}
