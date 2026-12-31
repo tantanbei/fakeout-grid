@@ -82,3 +82,13 @@ moon.mod / moon.pkg       module and package descriptors
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+
+## Roadmap
+
+- [x] Seeded 3x3 generator with difficulty levels
+- [x] Daily challenge seed, JSON output, score summary
+- [x] Colourblind-safer palette
+- [ ] Configurable grid sizes (2x2 to 5x5)
+- [ ] More colour themes
+- [ ] Publish to mooncakes.io
