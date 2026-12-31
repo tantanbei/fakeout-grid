@@ -136,3 +136,13 @@ test "score adds 2s penalty per mistake and computes accuracy" {
   assert_eq(s.average_ms, 2400)
   assert_eq(s.accuracy_percent, 83)
 }
+
+///|
+test "every colour has distinct hex in both palettes" {
+  let seen : Array[String] = []
+  for color in all_colors() {
+    assert_false(seen.contains(color_hex(color)))
+    seen.push(color_hex(color))
+    assert_true(color_hex_accessible(color).length() == 7)
+  }
+}

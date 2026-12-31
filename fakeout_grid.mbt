@@ -446,3 +446,35 @@ pub fn score(rounds : Int32, mistakes : Int32, elapsed_ms : Int32) -> Score {
     rank: rank_for(total, rounds),
   }
 }
+
+///|
+/// Display hex colour for rendering a tile's ink (dark background palette).
+pub fn color_hex(color : Color) -> String {
+  match color {
+    Red => "#ff3355"
+    Yellow => "#ffd60a"
+    Blue => "#38b6ff"
+    Green => "#2ee66b"
+    Purple => "#b26bff"
+    Orange => "#ff8a00"
+    Black => "#0a0a0a"
+    White => "#ffffff"
+  }
+}
+
+///|
+/// Colourblind-safer palette: blue/orange/teal/pink hues that stay distinct
+/// under common colour-vision deficiencies. Same colour identities, only
+/// the rendered hex values change.
+pub fn color_hex_accessible(color : Color) -> String {
+  match color {
+    Red => "#e7298a"
+    Yellow => "#f0e442"
+    Blue => "#0072b2"
+    Green => "#009e73"
+    Purple => "#7b3294"
+    Orange => "#e69f00"
+    Black => "#000000"
+    White => "#ffffff"
+  }
+}
