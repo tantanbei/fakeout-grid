@@ -25,5 +25,11 @@ fn main {
     )
   }
   println("")
+  println("")
+  let daily = @lib.generate_daily(2026, 12, 31, @lib.Difficulty::Medium)
+  println("daily 2026-12-31 (medium):")
+  println(@lib.grid_to_string(daily, true))
+  println(@lib.grid_to_json(daily))
+  println("")
   println("rank example: 20 rounds in 36.0s -> \{@lib.rank_for(36000, 20)}")
 }
