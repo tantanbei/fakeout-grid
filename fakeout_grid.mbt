@@ -396,3 +396,26 @@ pub fn daily_seed(year : Int32, month : Int32, day : Int32) -> Int32 {
 pub fn generate_daily(year : Int32, month : Int32, day : Int32, difficulty : Difficulty) -> Grid {
   generate(daily_seed(year, month, day), difficulty)
 }
+
+///|
+/// Serialise a grid as compact JSON for frontends:
+/// {"seed":42,"difficulty":"hard","answer":3,"tiles":[{"word":"red","ink":"blue"},...]}
+pub fn grid_to_json(grid : Grid) -> String {
+  let difficulty = match grid.difficulty {
+    Easy => "easy"
+    Medium => "medium"
+    Hard => "hard"
+  }
+  let mut out = "{\"seed\":" + grid.seed.to_string() +
+    ",\"difficulty\":\"" + difficulty + "\"" +
+    ",\"answer\":" + grid.answer.to_string() + ",\"tiles\":["
+  for i = 0; i < grid.tiles.length(); i = i + 1 {
+    if i > 0 {
+      out = out + ","
+    }
+    let tile = grid.tiles[i]
+    out = out + "{\"word\":\"" + color_name(tile.word) +
+      "\",\"ink\":\"" + color_name(tile.ink) + "\"}"
+  }
+  out + "]}"
+}

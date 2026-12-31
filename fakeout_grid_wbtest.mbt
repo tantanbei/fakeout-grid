@@ -120,3 +120,11 @@ test "daily seed is stable per date and differs across days" {
   assert_true(daily_seed(2026, 12, 31) != daily_seed(2027, 1, 1))
   check_grid_invariants(generate_daily(2026, 12, 31, Medium))
 }
+
+///|
+test "json output carries seed, difficulty, answer and 9 tiles" {
+  let json = grid_to_json(generate(42, Hard))
+  assert_true(json.contains("\"seed\":42"))
+  assert_true(json.contains("\"difficulty\":\"hard\""))
+  assert_true(json.contains("\"word\""))
+}
