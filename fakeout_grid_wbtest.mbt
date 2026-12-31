@@ -113,3 +113,10 @@ test "rank thresholds" {
   assert_eq(rank_for(120000, 10), "被假动作骗惨了")
   assert_eq(rank_for(0, 0), "被假动作骗惨了")
 }
+
+///|
+test "daily seed is stable per date and differs across days" {
+  assert_eq(daily_seed(2026, 12, 31), daily_seed(2026, 12, 31))
+  assert_true(daily_seed(2026, 12, 31) != daily_seed(2027, 1, 1))
+  check_grid_invariants(generate_daily(2026, 12, 31, Medium))
+}

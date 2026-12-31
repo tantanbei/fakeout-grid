@@ -381,3 +381,18 @@ pub fn rank_for(total_ms : Int32, rounds : Int32) -> String {
     }
   }
 }
+
+///|
+/// Seed for a daily challenge: everyone who passes the same date gets the
+/// same grid. The date is packed and mixed so consecutive days differ a lot.
+pub fn daily_seed(year : Int32, month : Int32, day : Int32) -> Int32 {
+  let packed = year * 372 + month * 31 + day
+  let mixed = (packed.to_int64() * 2654435761L) % 2147483647L
+  mixed.to_int()
+}
+
+///|
+/// Generate the daily-challenge grid for a date.
+pub fn generate_daily(year : Int32, month : Int32, day : Int32, difficulty : Difficulty) -> Grid {
+  generate(daily_seed(year, month, day), difficulty)
+}
